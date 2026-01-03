@@ -12,20 +12,20 @@ export default async function LandingPage() {
       {/* Main Content */}
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative bg-gradient-to-b from-white to-blue-50 py-20 md:py-32">
+        <section className="relative bg-gradient-to-b from-purple-50 via-blue-50 to-pink-50 py-20 md:py-32">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center">
-              <h1 className="text-4xl md:text-6xl font-bold mb-6">
+              <h1 className="text-4xl md:text-6xl font-bold mb-6 text-slate-800">
                 Plan your perfect trip, every time
               </h1>
-              <p className="text-xl md:text-2xl text-gray-600 mb-8">
+              <p className="text-xl md:text-2xl text-slate-700 mb-8">
                 Create itineraries, organize destinations, and share your travel
                 plans all in one place.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <AuthButton
                   isLoggedIn={isLoggedIn}
-                  className="w-full sm:w-auto bg-black text-white hover:bg-gray-800 px-6 py-3 rounded-lg transition-colors duration-200 flex items-center justify-center"
+                  className="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 px-6 py-3 rounded-lg transition-colors duration-200 flex items-center justify-center"
                 >
                   {isLoggedIn ? (
                     "Check it Out"
@@ -56,24 +56,24 @@ export default async function LandingPage() {
         {/* Features Section */}
         <section className="py-16 md:py-24 bg-white">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-12">
+            <h2 className="text-3xl font-bold text-center mb-12 text-slate-800">
               Plan with confidence
             </h2>
             <div className="grid md:grid-cols-3 gap-8">
-              <div className="p-6 rounded-lg border border-gray-100 shadow-sm bg-white">
-                <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
-                  <MapIcon className="h-6 w-6 text-primary" />
+              <div className="p-6 rounded-lg border border-purple-200 shadow-sm bg-purple-50">
+                <div className="w-12 h-12 rounded-full bg-purple-200 flex items-center justify-center mb-4">
+                  <MapIcon className="h-6 w-6 text-purple-700" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Interactive Maps</h3>
-                <p className="text-gray-600">
+                <h3 className="text-xl font-semibold mb-2 text-slate-800">Interactive Maps</h3>
+                <p className="text-slate-700">
                   Visualize your trip with interactive maps. See your entire
                   itinerary at a glance.
                 </p>
               </div>
-              <div className="p-6 rounded-lg border border-gray-100 shadow-sm bg-white">
-                <div className="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center mb-4">
+              <div className="p-6 rounded-lg border border-pink-200 shadow-sm bg-pink-50">
+                <div className="w-12 h-12 rounded-full bg-pink-200 flex items-center justify-center mb-4">
                   <svg
-                    className="h-6 w-6 text-travel-amber"
+                    className="h-6 w-6 text-pink-700"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -82,18 +82,18 @@ export default async function LandingPage() {
                     <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold mb-2">
+                <h3 className="text-xl font-semibold mb-2 text-slate-800">
                   Day-by-Day Itineraries
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-slate-700">
                   Organize your trip day by day. Never miss a beat with
                   structured planning.
                 </p>
               </div>
-              <div className="p-6 rounded-lg border border-gray-100 shadow-sm bg-white">
-                <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-4">
+              <div className="p-6 rounded-lg border border-blue-200 shadow-sm bg-blue-50">
+                <div className="w-12 h-12 rounded-full bg-blue-200 flex items-center justify-center mb-4">
                   <svg
-                    className="h-6 w-6 text-green-500"
+                    className="h-6 w-6 text-blue-700"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -103,10 +103,10 @@ export default async function LandingPage() {
                     <path d="M15 5v4h4" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold mb-2">
+                <h3 className="text-xl font-semibold mb-2 text-slate-800">
                   Drag & Drop Planning
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-slate-700">
                   Easily rearrange your itinerary with simple drag and drop
                   functionality.
                 </p>
@@ -116,18 +116,18 @@ export default async function LandingPage() {
         </section>
 
         {/* Call to Action Section */}
-        <section className="py-16 md:py-24 bg-gray-800">
+        <section className="py-16 md:py-24 bg-gradient-to-r from-purple-600 to-pink-600">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
               Ready to plan your next adventure?
             </h2>
-            <p className="text-xl text-blue-50 mb-8 max-w-2xl mx-auto">
+            <p className="text-xl text-purple-100 mb-8 max-w-2xl mx-auto">
               Join thousands of travelers who plan better trips with
               TripPlanner.
             </p>
             <AuthButton
               isLoggedIn={isLoggedIn}
-              className="inline-block bg-white text-gray-800 hover:bg-blue-50 px-6 py-3 rounded-lg transition-colors duration-200"
+              className="inline-block bg-white text-purple-700 hover:bg-purple-50 px-6 py-3 rounded-lg transition-colors duration-200 font-semibold"
             >
               {isLoggedIn ? "Check it out" : "Sign Up Now"}
             </AuthButton>

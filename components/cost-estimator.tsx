@@ -44,11 +44,11 @@ export default function CostEstimator({ trip }: { trip: TripWithLocations }) {
 
   if (!estimate) {
     return (
-      <Card className="relative">
-        <CardHeader>Cost Estimator</CardHeader>
-        <CardContent>
-          <p className="text-gray-600 mb-4">Get an AI-powered cost estimation for your trip</p>
-          <Button onClick={handleEstimate} disabled={loading} className="w-full">
+      <Card className="relative border border-purple-200">
+        <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50">Cost Estimator</CardHeader>
+        <CardContent className="bg-blue-50">
+          <p className="text-slate-600 mb-4">Get an AI-powered cost estimation for your trip</p>
+          <Button onClick={handleEstimate} disabled={loading} className="w-full bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500 text-white">
             {loading ? (
               <>
                 <Loader className="mr-2 h-4 w-4 animate-spin" />
@@ -76,8 +76,8 @@ export default function CostEstimator({ trip }: { trip: TripWithLocations }) {
           {loading && (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/60">
               <div className="flex flex-col items-center gap-2">
-                <Loader className="h-10 w-10 animate-spin text-gray-700" />
-                <p className="text-sm text-gray-700">Estimating costs…</p>
+                <Loader className="h-10 w-10 animate-spin text-purple-600" />
+                <p className="text-sm text-slate-700">Estimating costs…</p>
               </div>
             </div>
           )}
@@ -87,64 +87,65 @@ export default function CostEstimator({ trip }: { trip: TripWithLocations }) {
   }
 
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
-        <span>Cost Estimation</span>
+    <Card className="border border-purple-200">
+      <CardHeader className="flex flex-row items-center justify-between bg-gradient-to-r from-purple-50 to-pink-50">
+        <span className="text-slate-800 font-semibold">Cost Estimation</span>
         <Button
           onClick={() => setEstimate(null)}
           variant="outline"
           size="sm"
+          className="border-purple-300 text-purple-700 hover:bg-purple-50"
         >
           Reset
         </Button>
       </CardHeader>
-      <CardContent>
+      <CardContent className="bg-gradient-to-br from-blue-50 via-white to-pink-50 pt-6">
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
-            <div className="border rounded-lg p-3">
-              <p className="text-xs font-medium text-gray-500 uppercase">Accommodation</p>
-              <p className="text-lg font-bold text-gray-900">
+            <div className="border border-purple-200 rounded-lg p-3 bg-purple-50">
+              <p className="text-xs font-medium text-purple-700 uppercase">Accommodation</p>
+              <p className="text-lg font-bold text-purple-900">
                 ${estimate.accommodation}
               </p>
             </div>
-            <div className="border rounded-lg p-3">
-              <p className="text-xs font-medium text-gray-500 uppercase">Transportation</p>
-              <p className="text-lg font-bold text-gray-900">
+            <div className="border border-blue-200 rounded-lg p-3 bg-blue-50">
+              <p className="text-xs font-medium text-blue-700 uppercase">Transportation</p>
+              <p className="text-lg font-bold text-blue-900">
                 ${estimate.transportation}
               </p>
             </div>
-            <div className="border rounded-lg p-3">
-              <p className="text-xs font-medium text-gray-500 uppercase">Food & Dining</p>
-              <p className="text-lg font-bold text-gray-900">
+            <div className="border border-pink-200 rounded-lg p-3 bg-pink-50">
+              <p className="text-xs font-medium text-pink-700 uppercase">Food & Dining</p>
+              <p className="text-lg font-bold text-pink-900">
                 ${estimate.food}
               </p>
             </div>
-            <div className="border rounded-lg p-3">
-              <p className="text-xs font-medium text-gray-500 uppercase">Activities (total)</p>
-              <p className="text-lg font-bold text-gray-900">
+            <div className="border border-green-200 rounded-lg p-3 bg-green-50">
+              <p className="text-xs font-medium text-green-700 uppercase">Activities (total)</p>
+              <p className="text-lg font-bold text-green-900">
                 ${estimate.activities.total}
               </p>
             </div>
-            <div className="border rounded-lg p-3 col-span-2">
-              <p className="text-xs font-medium text-gray-500 uppercase">Miscellaneous (10-15%)</p>
-              <p className="text-lg font-bold text-gray-900">
+            <div className="border border-yellow-200 rounded-lg p-3 col-span-2 bg-yellow-50">
+              <p className="text-xs font-medium text-yellow-700 uppercase">Miscellaneous (10-15%)</p>
+              <p className="text-lg font-bold text-yellow-900">
                 ${estimate.miscellaneous}
               </p>
             </div>
           </div>
 
           {estimate.activities.perLocation.length > 0 && (
-            <div className="border rounded-lg p-3 col-span-2">
-              <p className="text-xs font-medium text-gray-500 uppercase mb-2">Activities Breakdown (per location)</p>
+            <div className="border border-purple-200 rounded-lg p-4 bg-purple-50 col-span-2">
+              <p className="text-xs font-medium text-purple-700 uppercase mb-3">Activities Breakdown (per location)</p>
               <ul className="space-y-2">
                 {estimate.activities.perLocation.map((p, i) => (
-                  <li key={i} className="flex justify-between items-start">
+                  <li key={i} className="flex justify-between items-start bg-white p-3 rounded border border-purple-100">
                     <div className="pr-4">
-                      <p className="font-medium">{p.location}</p>
-                      {p.notes && <p className="text-sm text-gray-500">{p.notes}</p>}
+                      <p className="font-medium text-slate-800">{p.location}</p>
+                      {p.notes && <p className="text-sm text-slate-600">{p.notes}</p>}
                     </div>
                     <div className="text-right">
-                      <p className="font-bold">${p.amount}</p>
+                      <p className="font-bold text-purple-700">${p.amount}</p>
                     </div>
                   </li>
                 ))}
@@ -152,16 +153,16 @@ export default function CostEstimator({ trip }: { trip: TripWithLocations }) {
             </div>
           )}
 
-          <div className="border-t pt-4 mt-4">
-            <p className="text-sm text-gray-600 mb-2">Estimated Total Cost Range:</p>
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <p className="text-2xl font-bold text-blue-900">
+          <div className="border-t border-purple-200 pt-4 mt-4">
+            <p className="text-sm text-slate-700 mb-2 font-medium">Estimated Total Cost Range:</p>
+            <div className="bg-gradient-to-r from-purple-100 to-pink-100 border border-purple-200 rounded-lg p-4">
+              <p className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
                 ${estimate.minTotal.toLocaleString()} - ${estimate.maxTotal.toLocaleString()}
               </p>
             </div>
           </div>
 
-          <Button onClick={() => setEstimate(null)} variant="outline" className="w-full">
+          <Button onClick={() => setEstimate(null)} variant="outline" className="w-full border-purple-300 text-purple-700 hover:bg-purple-50">
             Get New Estimate
           </Button>
         </div>

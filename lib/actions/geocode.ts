@@ -11,6 +11,10 @@ export async function getCountryFromCoordinates(
     `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`
   );
 
+  if (!response.ok) {
+    throw new Error(`Geocode API error: ${response.status}`);
+  }
+
   const data = await response.json();
 
   const address = data.address || {};

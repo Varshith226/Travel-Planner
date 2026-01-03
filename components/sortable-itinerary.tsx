@@ -30,11 +30,11 @@ function SortableItem({ item, onDelete }: { item: Location; onDelete: (id: strin
       {...attributes}
       {...listeners}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className="p-4 border rounded-md flex justify-between items-center hover:shadow transition-shadow bg-white relative group"
+      className="p-4 border border-purple-200 rounded-md flex justify-between items-center hover:shadow transition-shadow bg-white relative group"
     >
       <div>
-        <h4 className="font-medium text-gray-800"> {item.locationTitle}</h4>
-        <p className="text-sm text-gray-500 truncate max-w-xs">{`Latitude: ${item.lat}, Longitude: ${item.lng}`}</p>
+        <h4 className="font-medium text-slate-800"> {item.locationTitle}</h4>
+        <p className="text-sm text-slate-600 truncate max-w-xs">{`Latitude: ${item.lat}, Longitude: ${item.lng}`}</p>
       </div>
 
       <button
@@ -47,7 +47,7 @@ function SortableItem({ item, onDelete }: { item: Location; onDelete: (id: strin
             console.error("delete failed", err);
           }
         }}
-        className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity bg-red-50 hover:bg-red-100 rounded p-1"
+        className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity bg-red-100 hover:bg-red-200 rounded p-1"
         aria-label={`Remove ${item.locationTitle}`}
         title={`Remove ${item.locationTitle}`}
       >
@@ -63,9 +63,9 @@ function EmptyDayPlaceholder({ day }: { day: number }) {
   return (
     <div
       ref={setNodeRef}
-      className="min-h-[60px] border-2 border-dashed border-gray-300 rounded-md p-2 flex items-center justify-center bg-gray-50"
+      className="min-h-[60px] border-2 border-dashed border-purple-300 rounded-md p-2 flex items-center justify-center bg-purple-50"
     >
-      <p className="text-center text-sm text-gray-400">Drag locations here</p>
+      <p className="text-center text-sm text-purple-400">Drag locations here</p>
     </div>
   );
 }
@@ -179,8 +179,8 @@ export default function SortableItinerary({
       >
         <div className="space-y-6">
           {days.map((day) => (
-            <div key={day} className="border-l-4 border-blue-500 pl-4">
-              <h3 className="text-lg font-semibold mb-4 text-gray-800">Day {day}</h3>
+            <div key={day} className="border-l-4 border-purple-500 pl-4">
+              <h3 className="text-lg font-semibold mb-4 text-slate-800">Day {day}</h3>
               <div className="space-y-3">
                 {groupedByDay[day] && groupedByDay[day].length > 0 ? (
                   groupedByDay[day].map((item) => (

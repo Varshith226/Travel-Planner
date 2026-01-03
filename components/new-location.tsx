@@ -59,10 +59,10 @@ export default function NewLocationClient({ tripId }: { tripId: string }) {
   };
 
   return (
-    <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center bg-gray-50">
+    <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
       <div className="w-full max-w-md mx-auto">
-        <div className="bg-white p-8 shadow-lg rounded-lg">
-          <h1 className="text-3xl font-bold text-center mb-6">
+        <div className="bg-white p-8 shadow-lg rounded-lg border border-purple-200">
+          <h1 className="text-3xl font-bold text-center mb-6 text-slate-800">
             {" "}
             Add New Location
           </h1>
@@ -77,7 +77,7 @@ export default function NewLocationClient({ tripId }: { tripId: string }) {
             }}
           >
             <div className="relative">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-slate-700 mb-2">
                 {" "}
                 Address
               </label>
@@ -88,25 +88,25 @@ export default function NewLocationClient({ tripId }: { tripId: string }) {
                 value={address}
                 onChange={handleAddressChange}
                 onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
-                className="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-purple-200 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-400 bg-white text-slate-700"
                 placeholder="Search for a location..."
               />
               {showSuggestions && suggestions.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 rounded-md shadow-lg z-10 max-h-60 overflow-y-auto">
+                <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-purple-200 rounded-md shadow-lg z-10 max-h-60 overflow-y-auto">
                   {loading ? (
-                    <div className="p-3 text-center text-gray-500">Loading...</div>
+                    <div className="p-3 text-center text-slate-600">Loading...</div>
                   ) : (
                     suggestions.map((suggestion, index) => (
                       <button
                         key={index}
                         type="button"
                         onClick={() => selectSuggestion(suggestion)}
-                        className="w-full text-left px-4 py-2 hover:bg-blue-50 transition-colors border-b last:border-b-0"
+                        className="w-full text-left px-4 py-2 hover:bg-purple-50 transition-colors border-b last:border-b-0"
                       >
-                        <div className="font-medium text-sm text-gray-900">
+                        <div className="font-medium text-sm text-slate-800">
                           {suggestion.display_name.split(",")[0]}
                         </div>
-                        <div className="text-xs text-gray-500 truncate">
+                        <div className="text-xs text-slate-600 truncate">
                           {suggestion.display_name}
                         </div>
                       </button>
@@ -116,7 +116,7 @@ export default function NewLocationClient({ tripId }: { tripId: string }) {
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-slate-700 mb-2">
                 {" "}
                 Day
               </label>
@@ -126,10 +126,10 @@ export default function NewLocationClient({ tripId }: { tripId: string }) {
                 min="1"
                 value={day}
                 onChange={(e) => setDay(parseInt(e.target.value) || 1)}
-                className="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-purple-200 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-400 bg-white text-slate-700"
               />
             </div>
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white">
               {isPending ? "Adding..." : "Add Location"}
             </Button>
           </form>

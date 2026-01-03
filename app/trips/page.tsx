@@ -29,7 +29,7 @@ export default async function TripsPage() {
 
   if (!session) {
     return (
-      <div className="flex justify-center items-center h-screen text-gray-700 text-xl">
+      <div className="flex justify-center items-center h-screen text-slate-700 text-xl bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
         {" "}
         Please Sign In.
       </div>
@@ -39,19 +39,19 @@ export default async function TripsPage() {
   return (
     <div className="space-y-6 container mx-auto px-4 py-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold tracking-tight"> Dashboard</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-800"> Dashboard</h1>
         <Link href="/trips/new">
-          <Button>New Trip</Button>
+          <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white">New Trip</Button>
         </Link>
       </div>
 
-      <Card>
+      <Card className="border border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50">
         <CardHeader>
-          <CardTitle> Welcome back, {session.user?.name} </CardTitle>
+          <CardTitle className="text-slate-800"> Welcome back, {session.user?.name} </CardTitle>
         </CardHeader>
 
         <CardContent>
-          <p>
+          <p className="text-slate-700">
             {" "}
             {trips.length === 0
               ? "Start planning your first trip by clicking the button above."
@@ -67,16 +67,16 @@ export default async function TripsPage() {
       </Card>
 
       <div>
-        <h2 className="text-xl font-semibold mb-4"> Your Recent Trips</h2>
+        <h2 className="text-xl font-semibold mb-4 text-slate-800"> Your Recent Trips</h2>
         {trips.length === 0 ? (
-          <Card>
+          <Card className="border border-purple-200">
             <CardContent className="flex flex-col items-center justify-center py-8">
-              <h3 className="text-xl font-medium mb-2"> No trips yet.</h3>
-              <p className="text-center mb-4 max-w-md">
+              <h3 className="text-xl font-medium mb-2 text-slate-800"> No trips yet.</h3>
+              <p className="text-center mb-4 max-w-md text-slate-700">
                 Start planning your adventure by creating your first trip.
               </p>
               <Link href="/trips/new">
-                <Button>Create Trip</Button>
+                <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white">Create Trip</Button>
               </Link>
             </CardContent>
           </Card>

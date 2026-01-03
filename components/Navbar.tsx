@@ -7,12 +7,12 @@ import Link from "next/link";
 
 export default function Navbar({ session }: { session: Session | null }) {
   return (
-    <nav className="bg-white shadow-md py-4 border-b border-gray-200">
+    <nav className="bg-gradient-to-r from-purple-50 via-pink-50 to-blue-50 shadow-sm py-4 border-b border-purple-200">
       {" "}
       <div className="container mx-auto flex justify-between items-center px-6 lg:px-8">
         <Link href={"/"} className="flex items-center">
           <Image src={"/logo.png"} alt="logo" width={50} height={50} />
-          <span className="text-2xl font-bold text-gray-800">
+          <span className="text-2xl font-bold text-slate-800">
             Travel Planner
           </span>
         </Link>
@@ -20,21 +20,27 @@ export default function Navbar({ session }: { session: Session | null }) {
         <div className="flex items-center space-x-4">
           {session ? (
             <>
-              <Link
-                href={"/trips"}
-                className="text-slate-900 hover:text-sky-500"
-              >
-                My Trips
-              </Link>
-              <Link
-                href={"/globe"}
-                className="text-slate-900 hover:text-sky-500"
-              >
-                Globe
-              </Link>
+          <Link
+            href={"/trips"}
+            className="text-slate-700 hover:text-purple-600 font-medium transition"
+          >
+            My Trips
+          </Link>
+          <Link
+            href={"/globe"}
+            className="text-slate-700 hover:text-purple-600 font-medium transition"
+          >
+            Globe
+          </Link>
+          <Link
+            href={"/expense-tracker"}
+            className="text-slate-700 hover:text-purple-600 font-medium transition"
+          >
+            Expense Tracker
+          </Link>
 
               <button
-                className="flex items-center justify-center bg-gray-800 hover:bg-gray-900 text-white p-2 rounded-sm cursor-pointer"
+                className="flex items-center justify-center bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500 text-white p-2 rounded-lg cursor-pointer shadow-sm transition"
                 onClick={logout}
               >
                 Sign Out
@@ -42,7 +48,7 @@ export default function Navbar({ session }: { session: Session | null }) {
             </>
           ) : (
             <button
-              className="flex items-center justify-center bg-gray-800 hover:bg-gray-900 text-white p-2 rounded-sm cursor-pointer"
+              className="flex items-center justify-center bg-gradient-to-r from-blue-400 to-purple-400 hover:from-blue-500 hover:to-purple-500 text-white p-2 rounded-lg cursor-pointer shadow-sm transition"
               onClick={login}
             >
               Sign In

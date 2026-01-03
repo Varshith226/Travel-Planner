@@ -45,6 +45,8 @@ Please provide:
 5. Miscellaneous/emergency fund (recommend 10-15% of total)
 6. Total estimated cost range (min-max)
 
+Give all costs in USD.
+
 Format your response as JSON with these exact keys: accommodation, transportation, food, activities, miscellaneous, minTotal, maxTotal. The \`activities\` key must be an object with \`perLocation\` (array) and \`total\` (number). Provide numbers only (no currency symbols or commas).`;
 
   let responseText: string;
