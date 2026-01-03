@@ -92,5 +92,6 @@ model Location {
   trip Trip @relation(fields: [tripId], references: [id] )
   tripId String
   order Int @default(0)
+  day Int @default(1)
   createdAt DateTime @default(now())
 }

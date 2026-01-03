@@ -7,8 +7,10 @@ import Link from "next/link";
 import { Button } from "./ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { useState } from "react";
-import Map from "@/components/map";
+import dynamic from "next/dynamic";
+const Map = dynamic(() => import("@/components/map"), { ssr: false });
 import SortableItinerary from "./sortable-itinerary";
+import CostEstimator from "./cost-estimator";
 
 export type TripWithLocation = Trip & {
   locations: Location[];
@@ -46,8 +48,8 @@ export default function TripDetailClient({ trip }: TripDetailClientProps) {
           <div className="flex items-center text-gray-500 mt-2">
             <Calendar className="h-5 w-5 mr-2" />
             <span className="text-lg">
-              {trip.startDate.toLocaleDateString()} -{" "}
-              {trip.endDate.toLocaleDateString()}
+              {trip.startDate.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })} -{" "}
+              {trip.endDate.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}
             </span>
           </div>
         </div>
@@ -72,6 +74,9 @@ export default function TripDetailClient({ trip }: TripDetailClientProps) {
             <TabsTrigger value="map" className="text-lg">
               Map
             </TabsTrigger>
+            <TabsTrigger value="budget" className="text-lg">
+              Budget
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
@@ -84,8 +89,8 @@ export default function TripDetailClient({ trip }: TripDetailClientProps) {
                     <div>
                       <p className="font-medium text-gray-700"> Dates</p>
                       <p className="text-sm text-gray-500">
-                        {trip.startDate.toLocaleDateString()} -{" "}
-                        {trip.endDate.toLocaleDateString()}
+                        {trip.startDate.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })} -{" "}
+                        {trip.endDate.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}
                         <br />
                         {`${Math.round(
                           (trip.endDate.getTime() - trip.startDate.getTime()) /
@@ -165,6 +170,10 @@ export default function TripDetailClient({ trip }: TripDetailClientProps) {
                 </Link>
               </div>
             )}
+          </TabsContent>
+
+          <TabsContent value="budget" className="space-y-6">
+            <CostEstimator trip={trip} />
           </TabsContent>
         </Tabs>
       </div>

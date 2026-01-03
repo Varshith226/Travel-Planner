@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Location" ADD COLUMN     "day" INTEGER NOT NULL DEFAULT 1;

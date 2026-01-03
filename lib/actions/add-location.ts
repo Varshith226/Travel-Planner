@@ -26,6 +26,9 @@ export async function addLocation(formData: FormData, tripId: string) {
   }
 
   const address = formData.get("address")?.toString();
+  const dayStr = formData.get("day")?.toString();
+  const day = dayStr ? parseInt(dayStr) : 1;
+
   if (!address) {
     throw new Error("Missing address");
   }
@@ -43,6 +46,7 @@ export async function addLocation(formData: FormData, tripId: string) {
       lng,
       tripId,
       order: count,
+      day,
     },
   });
 

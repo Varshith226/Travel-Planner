@@ -1,11 +1,62 @@
 "use client";
 
-import { useTransition } from "react";
+import { useTransition, useState, useCallback } from "react";
 import { Button } from "./ui/button";
 import { addLocation } from "@/lib/actions/add-location";
+import { debounce } from "lodash";
+
+interface Suggestion {
+  display_name: string;
+  lat: string;
+  lon: string;
+}
 
 export default function NewLocationClient({ tripId }: { tripId: string }) {
   const [isPending, startTransation] = useTransition();
+  const [day, setDay] = useState(1);
+  const [address, setAddress] = useState("");
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const fetchSuggestions = useCallback(
+    debounce(async (query: string) => {
+      if (query.length < 2) {
+        setSuggestions([]);
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const response = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
+            query
+          )}&limit=5`
+        );
+        const data = await response.json();
+        setSuggestions(data || []);
+        setShowSuggestions(true);
+      } catch (error) {
+        console.error("Error fetching suggestions:", error);
+        setSuggestions([]);
+      } finally {
+        setLoading(false);
+      }
+    }, 300),
+    []
+  );
+
+  const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setAddress(value);
+    fetchSuggestions(value);
+  };
+
+  const selectSuggestion = (suggestion: Suggestion) => {
+    setAddress(suggestion.display_name);
+    setSuggestions([]);
+    setShowSuggestions(false);
+  };
 
   return (
     <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center bg-gray-50">
@@ -19,12 +70,13 @@ export default function NewLocationClient({ tripId }: { tripId: string }) {
           <form
             className="space-y-6"
             action={(formData: FormData) => {
+              formData.append("day", day.toString());
               startTransation(() => {
                 addLocation(formData, tripId);
               });
             }}
           >
-            <div>
+            <div className="relative">
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 {" "}
                 Address
@@ -33,6 +85,47 @@ export default function NewLocationClient({ tripId }: { tripId: string }) {
                 name="address"
                 type="text"
                 required
+                value={address}
+                onChange={handleAddressChange}
+                onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
+                className="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Search for a location..."
+              />
+              {showSuggestions && suggestions.length > 0 && (
+                <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 rounded-md shadow-lg z-10 max-h-60 overflow-y-auto">
+                  {loading ? (
+                    <div className="p-3 text-center text-gray-500">Loading...</div>
+                  ) : (
+                    suggestions.map((suggestion, index) => (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => selectSuggestion(suggestion)}
+                        className="w-full text-left px-4 py-2 hover:bg-blue-50 transition-colors border-b last:border-b-0"
+                      >
+                        <div className="font-medium text-sm text-gray-900">
+                          {suggestion.display_name.split(",")[0]}
+                        </div>
+                        <div className="text-xs text-gray-500 truncate">
+                          {suggestion.display_name}
+                        </div>
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                {" "}
+                Day
+              </label>
+              <input
+                name="dayInput"
+                type="number"
+                min="1"
+                value={day}
+                onChange={(e) => setDay(parseInt(e.target.value) || 1)}
                 className="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
